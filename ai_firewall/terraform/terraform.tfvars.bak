@@ -1,0 +1,2 @@
+operator_cidr           = "81.26.200.48/32"
+operator_ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMyFYLuxvypr8IMqzHopPmehDHH+4E7MtcYj8BYJQl7B ai-firewall-thesis"

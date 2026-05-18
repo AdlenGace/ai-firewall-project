@@ -51,4 +51,4 @@ terraform.tfvars
 # OS / misc
 *.tar
 *.tar.gz
-*.zip
+*.zip.venv/

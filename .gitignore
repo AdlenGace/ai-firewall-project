@@ -1,5 +1,54 @@
-   __pycache__/
-   *.pyc
-   results/
-   terraform.tfstate
-   terraform.tfstate.backup
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Test / eval output
+results/
+.coverage
+htmlcov/
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+*.tfstate.*.backup
+.terraform/
+.terraform.lock.hcl
+terraform.tfvars
+*.auto.tfvars
+
+# AWS / SSH credentials
+*.pem
+*.key
+.aws/
+
+# Secrets / env files
+.env
+.env.local
+*.secret
+
+# Logs
+*.log
+
+# OS / misc
+*.tar
+*.tar.gz
+*.zip

@@ -1,0 +1,39 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# prometheus.local.yml
+# ─────────────────────────────────────────────────────────────────────────────
+# Prometheus scrape config for local development (via docker-compose).
+#
+# The production version is written by cloud-init on the observability EC2
+# instance — see terraform/user-data/observability.sh.
+# ─────────────────────────────────────────────────────────────────────────────
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    deployment: local
+    region: dev
+
+scrape_configs:
+  # ─── AI firewall Prometheus metrics ────────────────────────────────────────
+  # Assumes the firewall is running on the host (via `python` or
+  # `docker compose up` in the project root) and exposing :8000.
+  #
+  # Mac/Windows Docker Desktop: host.docker.internal resolves to the host.
+  # Linux: either run the firewall with `--network host` or replace
+  # host.docker.internal below with the host's docker0 bridge IP
+  # (usually 172.17.0.1).
+  - job_name: 'ai-firewall-metrics'
+    static_configs:
+      - targets: ['host.docker.internal:8000']
+        labels:
+          instance: 'dev-firewall'
+          role: 'ai-firewall'
+
+  # ─── Prometheus self-monitoring ────────────────────────────────────────────
+  - job_name: 'prometheus-self'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          instance: 'prometheus'
+          role: 'monitoring'

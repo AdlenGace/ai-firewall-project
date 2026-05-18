@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Local observability stack
+# ─────────────────────────────────────────────────────────────────────────────
+# For development / thesis demo on a laptop — mirrors what cloud-init
+# deploys on the EC2 observability instance, but points Prometheus at a
+# local firewall instead of a VPC-internal IP.
+#
+# Usage:
+#   cd observability/
+#   GRAFANA_ADMIN_PASSWORD=changeme docker compose up -d
+#   Grafana: http://localhost:3000  (admin / $GRAFANA_ADMIN_PASSWORD)
+#   Prometheus: http://localhost:9090
+#
+# Assumes the firewall is running on the host and exposing :8000 metrics.
+# On Linux use network_mode: host; on Mac/Windows use host.docker.internal.
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: ai_firewall_prometheus
+    restart: unless-stopped
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=15d'
+      - '--web.listen-address=:9090'
+    volumes:
+      - ./prometheus/prometheus.local.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    extra_hosts:
+      # Works on Docker Desktop (Mac/Windows). On Linux, start the firewall
+      # with network_mode: host or use the host IP directly in the scrape config.
+      - "host.docker.internal:host-gateway"
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: ai_firewall_grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD env var before starting}"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_SERVER_ROOT_URL: "http://localhost:3000"
+      GF_LOG_LEVEL: info
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  prometheus_data:
+  grafana_data:

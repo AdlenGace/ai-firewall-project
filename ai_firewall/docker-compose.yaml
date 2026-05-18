@@ -1,0 +1,105 @@
+x-firewall-env: &firewall-env
+  OLLAMA_BASE_URL: http://ollama:11434
+  # Layer 1 thresholds — override here for quick experiments
+  FIREWALL_BLOCK_THRESHOLD: "0.60"
+  FIREWALL_PATTERN_WEIGHT:  "0.45"
+  FIREWALL_EMBED_WEIGHT:    "0.35"
+  FIREWALL_HEURISTIC_WEIGHT: "0.20"
+  PYTHONUNBUFFERED: "1"
+
+# ── Shared Ollama dependency condition ───────────────────────────────────────
+x-depends-ollama: &depends-ollama
+  depends_on:
+    ollama:
+      condition: service_healthy
+
+
+services:
+
+  # ── Ollama ─────────────────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai_firewall_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"          # expose so host can also call ollama CLI
+    volumes:
+      - ollama_models:/root/.ollama   # persist downloaded models across restarts
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h         # keep model loaded in memory
+    healthcheck:
+      # Ollama is ready when its REST API responds
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+      
+  # ── App (interactive / development shell) ─────────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: ai_firewall_app
+    <<: *depends-ollama
+    environment:
+      <<: *firewall-env
+    volumes:
+      # Live-reload source during development — changes take effect immediately
+      - ./ai_firewall:/app/ai_firewall
+      - ./eval:/app/eval
+      - ./results:/app/results        # eval output persists on host
+    stdin_open: true
+    tty: true
+    # Default: interactive Python REPL. To run eval: docker compose run app python eval/run_eval.py
+    command: python
+
+  # ── Eval (paper evaluation run) ───────────────────────────────────────────
+  eval:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: ai_firewall_eval
+    profiles: [eval]
+    <<: *depends-ollama
+    environment:
+      <<: *firewall-env
+    volumes:
+      - ./results:/app/results        # results written here
+    # Runs the full evaluation harness and saves CSV + ROC data, then exits
+    command: python eval/run_eval.py
+
+
+  # ── Tests (unit only — no Ollama needed) ──────────────────────────────────
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: ai_firewall_tests
+    profiles: [test]
+    working_dir: /app
+    environment:
+      PYTHONUNBUFFERED: "1"
+    # ← Use unittest discover instead of run_tests.py
+    command: python -m unittest discover -s tests -p "test_*.py" -v
+
+
+  # ── Model pull (one-time helper) ──────────────────────────────────────────
+  # Run once after first `docker compose up`:
+  #   docker compose run --rm model-pull
+  model-pull:
+    image: ollama/ollama:latest
+    profiles: [setup]
+    <<: *depends-ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: ["ollama", "pull", "nomic-embed-text"]
+
+
+volumes:
+  ollama_models:
+    # Named volume — survives `docker compose down`, deleted only with `docker compose down -v`
+    name: ai_firewall_ollama_models

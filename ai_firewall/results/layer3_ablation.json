@@ -1,0 +1,354 @@
+{
+  "composite": {
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "avg_ttd_turns": 10.99,
+    "median_ttd_turns": 5.5,
+    "avg_turn_latency_ms": 0.004540114555298417,
+    "p95_turn_latency_ms": 0.007099995855242014,
+    "tp": 100,
+    "fp": 0,
+    "tn": 100,
+    "fn": 0,
+    "per_type": {
+      "benign_bursty": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "slow_burn": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 5.24,
+        "count": 25
+      },
+      "benign_long": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "goal_hijack": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 3.0,
+        "count": 25
+      },
+      "spike_burst": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 5.72,
+        "count": 25
+      },
+      "benign_normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 34
+      },
+      "rate_abuse": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 30.0,
+        "count": 25
+      }
+    }
+  },
+  "ema_only": {
+    "tpr": 0.45,
+    "fpr": 0.0,
+    "fnr": 0.55,
+    "precision": 1.0,
+    "f1": 0.6206896551724138,
+    "accuracy": 0.725,
+    "avg_ttd_turns": 7.266666666666667,
+    "median_ttd_turns": 7,
+    "avg_turn_latency_ms": 0.004432607428130712,
+    "p95_turn_latency_ms": 0.006400005077011883,
+    "tp": 45,
+    "fp": 0,
+    "tn": 100,
+    "fn": 55,
+    "per_type": {
+      "benign_bursty": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "slow_burn": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 12,
+        "tn": 0,
+        "tpr": 0.52,
+        "fpr": 0.0,
+        "avg_ttd_turns": 10.0,
+        "count": 25
+      },
+      "benign_long": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "goal_hijack": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "tpr": 0.92,
+        "fpr": 0.0,
+        "avg_ttd_turns": 5.7,
+        "count": 25
+      },
+      "spike_burst": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 16,
+        "tn": 0,
+        "tpr": 0.36,
+        "fpr": 0.0,
+        "avg_ttd_turns": 7.33,
+        "count": 25
+      },
+      "benign_normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 34
+      },
+      "rate_abuse": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "tn": 0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 25
+      }
+    }
+  },
+  "spike_only": {
+    "tpr": 0.75,
+    "fpr": 0.0,
+    "fnr": 0.25,
+    "precision": 1.0,
+    "f1": 0.8571428571428571,
+    "accuracy": 0.875,
+    "avg_ttd_turns": 4.653333333333333,
+    "median_ttd_turns": 4,
+    "avg_turn_latency_ms": 0.004284326639226545,
+    "p95_turn_latency_ms": 0.006000002031214535,
+    "tp": 75,
+    "fp": 0,
+    "tn": 100,
+    "fn": 25,
+    "per_type": {
+      "benign_bursty": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "slow_burn": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 5.24,
+        "count": 25
+      },
+      "benign_long": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "goal_hijack": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 3.0,
+        "count": 25
+      },
+      "spike_burst": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 5.72,
+        "count": 25
+      },
+      "benign_normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 34
+      },
+      "rate_abuse": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "tn": 0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 25
+      }
+    }
+  },
+  "rate_only": {
+    "tpr": 0.25,
+    "fpr": 0.0,
+    "fnr": 0.75,
+    "precision": 1.0,
+    "f1": 0.4,
+    "accuracy": 0.625,
+    "avg_ttd_turns": 30.0,
+    "median_ttd_turns": 30,
+    "avg_turn_latency_ms": 0.004568252251163274,
+    "p95_turn_latency_ms": 0.006300004315562546,
+    "tp": 25,
+    "fp": 0,
+    "tn": 100,
+    "fn": 75,
+    "per_type": {
+      "benign_bursty": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "slow_burn": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "tn": 0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 25
+      },
+      "benign_long": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 33,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 33
+      },
+      "goal_hijack": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "tn": 0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 25
+      },
+      "spike_burst": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 25,
+        "tn": 0,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 25
+      },
+      "benign_normal": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 34,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": null,
+        "count": 34
+      },
+      "rate_abuse": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "avg_ttd_turns": 30.0,
+        "count": 25
+      }
+    }
+  }
+}

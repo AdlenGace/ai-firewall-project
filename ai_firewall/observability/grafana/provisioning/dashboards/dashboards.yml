@@ -1,0 +1,21 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Grafana dashboard provisioning
+# ─────────────────────────────────────────────────────────────────────────────
+# Loads all dashboard JSON files from /var/lib/grafana/dashboards at startup.
+# Dashboards are read-only in the UI (allowUiUpdates: false) — the repo is
+# the single source of truth. To change a dashboard, edit the JSON and redeploy.
+# ─────────────────────────────────────────────────────────────────────────────
+
+apiVersion: 1
+
+providers:
+  - name: ai-firewall-dashboards
+    orgId: 1
+    folder: "AI Firewall"
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-firewall"
+version = "0.1.0"
+description = "Multi-layered security framework against prompt injection in agentic AI"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["prompt-injection", "llm-security", "ai-safety", "multi-agent", "langchain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    # Core runtime — only what the source actually imports.
+    # Removed from previous version: langchain, langchain-community, ollama (Python SDK),
+    # scikit-learn, pydantic, httpx — none are imported in the library source.
+    # langchain is now optional (install with: pip install ai-firewall[langchain])
+    "numpy>=1.26.0",              # cosine similarity in EmbeddingDetector
+    "networkx>=3.3.0",            # TrustGraph directed graph (layer4)
+    "prometheus-client>=0.20.0",  # metrics counters in FirewallMiddleware
+    "structlog>=24.1.0",          # structured JSON logging (graceful fallback if misconfigured)
+]
+
+[project.optional-dependencies]
+langchain = [
+    # Required only if you use guarded_invoke() with LangChain-based agents
+    "langchain>=0.2.0",
+    "langchain-community>=0.2.0",
+]
+eval = [
+    "pandas>=2.2.0",
+    "matplotlib>=3.9.0",
+    "seaborn>=0.13.0",
+    "tqdm>=4.66.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+all = [
+    "ai-firewall[langchain,eval,dev]",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["ai_firewall"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

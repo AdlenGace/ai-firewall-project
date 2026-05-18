@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Grafana datasource provisioning
+# ─────────────────────────────────────────────────────────────────────────────
+# Automatically registers Prometheus as the default Grafana datasource at
+# startup. Edits in the UI are disabled (editable: false) so the state
+# always matches the repo — every change is a git commit, no drift.
+# ─────────────────────────────────────────────────────────────────────────────
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: "15s"
+      httpMethod: POST

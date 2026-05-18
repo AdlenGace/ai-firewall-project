@@ -1,0 +1,9 @@
+# Enforce LF line endings for all text files in this repo.
+# This prevents CRLF from sneaking in on Windows dev machines.
+* text=auto eol=lf
+
+# Explicitly binary — never touch line endings
+*.pyd  binary
+*.pyc  binary
+*.png  binary
+*.jpg  binary
